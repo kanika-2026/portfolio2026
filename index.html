@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanika — Portfolio</title>
+    <style>
+        /* Base Reset & Core Setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #FAF8F5; /* Exact warm aesthetic cream background from video */
+            color: #1A1A1A;
+            padding: 40px 8%;
+            line-height: 1.6;
+            font-family: 'Playfair Display', 'Didot', 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Navigation Header */
+        header {
+            display: table;
+            width: 100%;
+            margin-bottom: 80px;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: table-cell;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1A1A1A;
+            vertical-align: middle;
+            width: 25%;
+        }
+
+        nav {
+            display: table-cell;
+            text-align: center;
+            vertical-align: middle;
+            width: 50%;
+        }
+
+        nav a {
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            color: #555;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #C49A45;
+        }
+
+        .header-btn-cell {
+            display: table-cell;
+            text-align: right;
+            vertical-align: middle;
+            width: 25%;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            font-family: 'Georgia', serif;
+            font-size: 15px;
+            color: #1A1A1A;
+            text-decoration: none;
+            border: 1px solid #1A1A1A;
+            padding: 10px 22px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: #1A1A1A;
+            color: #FAF8F5;
+        }
+
+        /* Generic Section Formatting */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-tag {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #666;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Section 01: About Section */
+        .about-heading {
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 40px;
+            max-width: 900px;
+            letter-spacing: -1px;
+        }
+
+        .serif-italic-accent {
+            font-style: italic;
+            color: #C49A45; /* Signature muted gold accent */
+        }
+
+        .about-content-block {
+            max-width: 680px;
+            margin-left: auto; /* Clean right column grid alignment */
+        }
+
+        .about-text {
+            font-family: 'Georgia', serif;
+            font-size: 19px;
+            color: #444;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* Section 02: Toolkit / Skills Grid */
+        h1.section-title {
+            font-size: 56px;
+            font-weight: 400;
+            margin-bottom: 50px;
+            letter-spacing: -1px;
+        }
+
+        .skills-grid {
+            margin-top: 20px;
+        }
+
+        .skill-row {
+            border-top: 1px solid #E4E0D9;
+            padding: 35px 0;
+            display: table;
+            width: 100%;
+        }
+
+        .skill-left-col {
+            display: table-cell;
+            width: 45%;
+            vertical-align: top;
+        }
+
+        .skill-right-col {
+            display: table-cell;
+            width: 55%;
+            vertical-align: top;
+            text-align: right;
+            font-family: 'Courier New', Courier, monospace;
+            color: #888;
+            font-size: 16px;
+        }
+
+        .skill-category-title {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #1A1A1A;
+        }
+
+        .skill-list-items {
+            list-style: none;
+        }
+
+        .skill-list-items li {
+            font-family: 'Georgia', serif;
+            font-size: 17px;
+            margin-bottom: 8px;
+            color: #444;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .skill-list-items li::before {
+            content: "•";
+            color: #C49A45;
+            font-size: 22px;
+            position: absolute;
+            left: 0;
+            top: -3px;
+        }
+
+        /* Section 03: Selected Work */
+        .project-card {
+            border-top: 1px solid #E4E0D9;
+            padding: 40px 0;
+        }
+
+        .proj-index {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 15px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .proj-title-container {
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .project-link-title {
+            font-size: 38px;
+            font-weight: 400;
+            text-decoration: none;
+            color: #1A1A1A;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .project-link-title:hover {
+            border-color: #1A1A1A;
+        }
+
+        .project-arrow-icon {
+            display: inline-block;
+            margin-left: 6px;
+            font-size: 26px;
+            color: #1A1A1A;
+            text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .proj-title-container:hover .project-arrow-icon {
+            transform: translate(6px, -6px);
+        }
+
+        .project-description {
+            font-family: 'Georgia', serif;
+            font-size: 18px;
+            color: #555;
+            max-width: 650px;
+            margin-bottom: 25px;
+        }
+
+        .project-meta-row {
+            margin-bottom: 15px;
+        }
+
+        .meta-header {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .meta-detail {
+            font-size: 16px;
+            color: #222;
+            font-family: 'Georgia', serif;
+        }
+
+        .upcoming-project-title {
+            font-size: 34px;
+            color: #777;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        /* Section 04: Education Matrix */
+        .edu-timeline-status {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            color: #C49A45;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .edu-degree-title {
+            font-size: 26px;
+            color: #1A1A1A;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+
+        
+
+        .edu-grade-performance {
+            font-size: 20px;
+            color: #1A1A1A;
+        }
+
+        /* Section 05: Premium Dark Contact Module */
+        .contact-overlay-container {
+            background-color: #0D0D0D; /* Rich dark container from your video */
+            color: #FAF8F5;
+            margin: 80px -8.8% -40px -8.8%;
+            padding: 90px 8.8% 40px 8.8%;
+        }
+
+        .contact-overlay-container .section-tag {
+            color: #888;
+        }
+
+        .contact-hero-statement {
+            font-size: 52px;
+            font-weight: 400;
+            margin-bottom: 60px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .contact-detail-card {
+            margin-bottom: 35px;
+        }
+
+        .contact-data-label {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #666;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .contact-link-value a {
+            font-size: 20px;
+            color: #FAF8F5;
+            text-decoration: none;
+            border-bottom: 1px solid #262626;
+            padding-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link-value a:hover {
+            color: #C49A45;
+            border-color: #C49A45;
+        }
+
+        .contact-address-output {
+            font-size: 19px;
+            color: #CCCCCC;
+            font-family: 'Georgia', serif;
+            line-height: 1.5;
+        }
+
+        /* Footer Element */
+        footer {
+            margin-top: 90px;
+            border-top: 1px solid #1F1F1F;
+            padding-top: 35px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            color: #555;
+            display: table;
+            width: 100%;
+        }
+
+        .footer-left-col {
+            display: table-cell;
+            width: 50%;
+        }
+
+        .footer-right-col {
+            display: table-cell;
+            width: 50%;
+            text-align: right;
+        }
+
+        .footer-right-col a {
+            color: #888;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer-right-col a:hover {
+            color: #C49A45;
+            border-color: #C49A45;
+        }
+
+        /* Responsive Layouts for Mobile Screen sizes */
+        @media (max-width: 768px) {
+            body {
+                padding: 25px 4%;
+            }
+            header, nav, .logo, .header-btn-cell {
+                display: block;
+                width: 100%;
+                text-align: left;
+                margin-bottom: 15px;
+            }
+            nav {
+                margin: 20px 0;
+            }
+            nav a {
+                margin: 0 10px 0 0;
+                display: inline-block;
+            }
+            .about-heading, h1.section-title, .contact-hero-statement {
+                font-size: 34px;
+            }
+            .skill-left-col, .skill-right-col {
+                display: block;
+                width: 100%;
+                text-align: left;
+            }
+            .skill-right-col {
+                margin-top: 8px;
+                margin-bottom: 15px;
+            }
+            .contact-overlay-container {
+                margin: 50px -4.5% -25px -4.5%;
+                padding: 60px 4% 30px 4%;
+            }
+            footer {
+                display: block;
+            }
+            .footer-left-col, .footer-right-col {
+                display: block;
+                width: 100%;
+                text-align: left;
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Kanika.</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-btn-cell">
+            <a href="#contact" class="cta-btn">Get in touch ↗</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="section-tag">01 — About</div>
+        <h1 class="about-heading">
+            A quick learner with a <span class="serif-italic-accent">foundational</span> approach to logic, design, and programming.
+        </h1>
+        <div class="about-content-block">
+            <p class="about-text">
+                I'm currently pursuing my Bachelor of Computer Applications at Barkatullah University, Bhopal. My focus is on frontend development with HTML, CSS, and JavaScript — paired with Python and C fundamentals, and strong office-automation skills across Microsoft Office and Google Workspace.
+            </p>
+            <p class="about-text">
+                Beyond code, I'm Tally Prime certified and comfortable with Canva and CorelDRAW — which means I can bridge engineering, finance workflows, and design with the same attention to detail.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-tag">02 — Skills</div>
+        <h1 class="section-title">The toolkit.</h1>
+
+        <div class="skills-grid">
+            <div class="skill-row">
+                <div class="skill-left-col">
+                    <div class="skill-category-title">Web Development</div>
+                    <ul class="skill-list-items">
+                        <li>HTML5 — Advanced</li>
+                        <li>CSS3 — Basics</li>
+                        <li>JavaScript — Basics</li>
+                    </ul>
+                </div>
+                <div class="skill-right-col">01</div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-left-col">
+                    <div class="skill-category-title">Programming</div>
+                    <ul class="skill-list-items">
+                        <li>Python — Fundamentals</li>
+                        <li>C Programming — Fundamentals</li>
+                    </ul>
+                </div>
+                <div class="skill-right-col">01</div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-left-col">
+                    <div class="skill-category-title">Office & Productivity</div>
+                    <ul class="skill-list-items">
+                        <li>Microsoft Word, Excel, PowerPoint — Advanced</li>
+                        <li>Google Workspace</li>
+                    </ul>
+                </div>
+                <div class="skill-right-col">01</div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-left-col">
+                    <div class="skill-category-title">Accounting</div>
+                    <ul class="skill-list-items">
+                        <li>Tally Prime — Essential Level 1 Certified</li>
+                    </ul>
+                </div>
+                <div class="skill-right-col">01</div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-left-col">
+                    <div class="skill-category-title">Graphic Design</div>
+                    <ul class="skill-list-items">
+                        <li>Canva</li>
+                        <li>CorelDRAW</li>
+                    </ul>
+                </div>
+                <div class="skill-right-col">01</div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-left-col">
+                    <div class="skill-category-title">Languages</div>
+                    <ul class="skill-list-items">
+                        <li>Hindi — Native</li>
+                        <li>English — Professional</li>
+                    </ul>
+                </div>
+                <div class="skill-right-col">01</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-tag">03 — Selected Work</div>
+        <h1 class="section-title">Selected <span class="serif-italic-accent">projects.</span></h1>
+
+        <div class="project-card">
+            <div class="proj-index">01</div>
+            <div class="proj-title-container">
+                <a href="https://kanika-2026.github.io/opentechnology/" target="_blank" class="project-link-title">Open Technology</a>
+                <a href="https://kanika-2026.github.io/opentechnology/" target="_blank" class="project-arrow-icon">↗</a>
+            </div>
+            <p class="project-description">Responsive frontend interface designed, built and deployed on GitHub Pages to showcase live web capabilities.</p>
+            
+            <div class="project-meta-row">
+                <span class="meta-header">Stack</span>
+                <span class="meta-value text-detail">HTML · CSS · JavaScript</span>
+            </div>
+            <div class="project-meta-row">
+                <span class="meta-header">Role</span>
+                <span class="meta-value text-detail">Design & Build</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="proj-index">02</div>
+            <div class="upcoming-project-title">More coming soon</div>
+            <p class="project-description">Currently building new experiments in frontend and small utilities.</p>
+            <div class="project-meta-row">
+                <span class="meta-detail" style="font-family: 'Courier New', Courier, monospace; color: #888;">In progress · 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-tag">04 — Education</div>
+        <h1 class="section-title">A foundation in computing.</h1>
+
+        <div class="project-card">
+            <div class="edu-timeline-status">Ongoing</div>
+            <div class="edu-degree-title">Bachelor of Computer Applications (B.C.A.)</div>
+            <div class="edu-institution-name">Barkatullah University, Bhopal</div>
+        </div>
+
+        <div class="project-card">
+            <div class="proj-index">12th — M.P. Board</div>
+            <div class="edu-degree-title" style="font-size: 22px;">Higher Secondary Certificate</div>
+           
+            <div class="edu-grade-performance">74%</div>
+        </div>
+
+        <div class="project-card">
+            <div class="proj-index">10th — M.P. Board</div>
+            <div class="edu-degree-title" style="font-size: 22px;">High School Certificate</div>
+            <div class="edu-institution-name"></div>
+            <div class="edu-grade-performance">73%</div>
+        </div>
+    </section>
+
+    <section class="contact-overlay-container" id="contact">
+        <div class="section-tag">05 — Contact</div>
+        <h1 class="contact-hero-statement">Let's build <span class="serif-italic-accent">something meaningful</span> together.</h1>
+
+        <div class="contact-detail-card">
+            <span class="contact-data-label">Email</span>
+            <div class="contact-link-value">
+                <a href="mailto:kanikathakur708@gmail.com">kanikathakur708@gmail.com</a>
+            </div>
+        </div>
+
+        <div class="contact-detail-card">
+            <span class="contact-data-label">Phone</span>
+            <div class="contact-link-value">
+                <a href="tel:+919244919311">+91 92449 19311</a>
+            </div>
+        </div>
+
+        <div class="contact-detail-card">
+            <span class="contact-data-label">Based in</span>
+            <div class="contact-address-output">
+                Dada Badi, Ashta, Sehore<br>
+                Madhya Pradesh — 466114
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-left-col">
+                © 2026 Kanika Thakur. All rights reserved.
+            </div>
+            <div class="footer-right-col">
+                <a href="https://kanika-2026.github.io/opentechnology/" target="_blank">kanika-2026.github.io/opentechnology</a>
+            </div>
+        </footer>
+    </section>
+
+    <script>
+        document.querySelectorAll('nav a, .cta-btn').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    console.log('Scrolling smoothly to: ' + targetId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
